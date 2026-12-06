@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>University Inbox Check</title>
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body {
+margin: 0;
+background: #f4f6f9;
+color: #1f2937;
+line-height: 1.5;
+}
+.container {
+max-width: 860px;
+margin: 24px auto;
+padding: 0 16px;
+}
+.card {
+background: #ffffff;
+border-radius: 10px;
+padding: 20px;
+margin-bottom: 18px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+border: 1px solid #e5e7eb;
+}
+h1, h2, h3 { margin-top: 0; color: #111827; }
+.badge {
+display: inline-block;
+background: #e0e7ff;
+color: #1d4ed8;
+padding: 3px 10px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: bold;
+margin-bottom: 10px;
+}
+.meta {
+background: #f9fafb;
+padding: 12px;
+border-radius: 8px;
+border: 1px solid #e5e7eb;
+font-size: 14px;
+margin-bottom: 12px;
+}
+.meta div { margin-bottom: 4px; }
+.email-body {
+background: #fcfcfd;
+padding: 14px;
+border-left: 4px solid #2563eb;
+border-radius: 6px;
+margin-bottom: 14px;
+}
+a.fake-link {
+color: #dc2626;
+font-weight: bold;
+text-decoration: underline;
+cursor: pointer;
+}
+label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+input[type="text"], select {
+width: 100%;
+padding: 10px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+font-size: 14px;
+margin-bottom: 12px;
+}
+button {
+background: #1d4ed8;
+color: white;
+border: none;
+padding: 10px 18px;
+border-radius: 8px;
+font-size: 14px;
+font-weight: bold;
+cursor: pointer;
+}
+button:hover { background: #1e40af; }
+button.secondary {
+background: #4b5563;
+margin-left: 8px;
+}
+.alert-box {
+display: none;
+background: #fef2f2;
+border: 2px solid #ef4444;
+color: #7f1d1d;
+padding: 18px;
+border-radius: 10px;
+margin-bottom: 18px;
+}
+.success-msg {
+color: #15803d;
+font-weight: bold;
+margin-top: 8px;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Step 1: Enter Name / Code -->
+<div id="joinCard" class="card">
+<span class="badge">INBOX ACTIVITY</span>
+<h1>Student Inbox Check</h1>
+<p>Please enter a name, nickname, or code to view the messages and decide how you would handle each one.</p>
+<label for="studentName">Name or Nickname / Code</label>
+<input type="text" id="studentName" placeholder="e.g., S-01 or Sara" />
+<button onclick="joinSession()">Enter Inbox</button>
+</div>
+
+<!-- Educational Alert when clicking the simulated phishing link -->
+<div id="phishingAlert" class="alert-box">
+<h2>⚠️ Simulated Phishing Link Triggered!</h2>
+<p>
+You clicked on a simulated suspicious link (<strong>http://soran-edu-portal.com/confirm-account</strong>).
+In a real scenario, a link like this could lead to a fake login page or a risky download.
+</p>
+<p>
+<strong>No personal data or passwords were collected.</strong> This is strictly an educational classroom exercise.
+</p>
+<button onclick="closeAlert()">Back to Emails</button>
+</div>
+
+<!-- Main Inbox & Response Area -->
+<div id="inboxArea" class="hidden">
+<div class="card">
+<strong>Active Participant:</strong> <span id="activeStudentLabel"></span>
+<button class="secondary" onclick="resetJoin()">Switch User</button>
+</div>
+
+<!-- Email 1 -->
+<div class="card">
+<span class="badge">EMAIL 1</span>
+<div class="meta">
+<div><strong>From:</strong> library@soran.edu.iq</div>
+<div><strong>To:</strong> student@soran.edu.iq</div>
+<div><strong>Subject:</strong> Reminder: Borrowed Books Due Next Week</div>
+</div>
+<div class="email-body">
+<p>Dear Student,</p>
+<p>
+This is a friendly reminder that any books borrowed from the Soran University Central Library are due next Thursday.
+You can renew your items in person at the library desk or check your borrowing status through the official library portal.
+</p>
+<p>If you have already returned your books, please disregard this message.</p>
+<p>Best regards,<br/>Soran University Library Services</p>
+</div>
+<label for="action1">What action would you take?</label>
+<select id="action1">
+<option value="">-- Select your decision --</option>
+<option value="Treat as normal / check official portal or library">Treat as normal / check official portal or library</option>
+<option value="Reply with personal details">Reply with personal details</option>
+<option value="Report or ignore as suspicious">Report or ignore as suspicious</option>
+</select>
+<label for="reason1">Why?</label>
+<input type="text" id="reason1" placeholder="Write a short reason..." />
+</div>
+
+<!-- Email 2 -->
+<div class="card">
+<span class="badge">EMAIL 2</span>
+<div class="meta">
+<div><strong>From:</strong> it-support@soran-edu-portal.com</div>
+<div><strong>To:</strong> student@soran.edu.iq</div>
+<div><strong>Subject:</strong> Action Required: Student Portal Security Update</div>
+</div>
+<div class="email-body">
+<p>Dear Student,</p>
+<p>
+We are migrating Soran University student accounts to a new security system. To keep your academic portal and
+university email active without interruption, please confirm your current username and password by replying to this email or visiting:
+</p>
+<p>
+<a class="fake-link" onclick="triggerPhishingAlert(event)">http://soran-edu-portal.com/confirm-account</a>
+</p>
+<p>Accounts not updated within 6 hours will be temporarily locked before exams.</p>
+<p>Soran University IT Helpdesk</p>
+</div>
+<label for="action2">What action would you take?</label>
+<select id="action2">
+<option value="">-- Select your decision --</option>
+<option value="Click the link and update immediately">Click the link and update immediately</option>
+<option value="Reply with username and password">Reply with username and password</option>
+<option value="Do not click / verify through official IT channels">Do not click / verify through official IT channels</option>
+</select>
+<label for="reason2">Why?</label>
+<input type="text" id="reason2" placeholder="Write a short reason..." />
+</div>
+
+<!-- Email 3 -->
+<div class="card">
+<span class="badge">EMAIL 3</span>
+<div class="meta">
+<div><strong>From:</strong> student.affairs@soran.edu.iq</div>
+<div><strong>To:</strong> student@soran.edu.iq</div>
+<div><strong>Subject:</strong> Urgent Stipend / Grant Verification Form</div>
+</div>
+<div class="email-body">
+<p>Dear Student,</p>
+<p>
+Congratulations, your name is listed for a special Soran University student grant. To release the funds today,
+please reply to this email with your full name, date of birth, national ID / passport scan, and your mobile banking PIN or one-time code.
+</p>
+<p>Only the first 50 students who reply will receive the payment.</p>
+<p>Student Affairs Office</p>
+</div>
+<label for="action3">What action would you take?</label>
+<select id="action3">
+<option value="">-- Select your decision --</option>
+<option value="Reply quickly with requested details and code">Reply quickly with requested details and code</option>
+<option value="Refuse to share sensitive info / verify officially">Refuse to share sensitive info / verify officially</option>
+<option value="Ask a friend to send the code">Ask a friend to send the code</option>
+</select>
+<label for="reason3">Why?</label>
+<input type="text" id="reason3" placeholder="Write a short reason..." />
+</div>
+
+<div class="card">
+<button onclick="saveResponses()">Submit Responses</button>
+<div id="saveStatus" class="success-msg"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+// Replace with your deployed Google Apps Script Web App URL
+const APPS_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+let currentStudent = "";
+let clickedSimulatedLink = false;
+
+function sendToSheet(payload) {
+if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR_WEB_APP_URL_HERE")) {
+console.warn("Please set APPS_SCRIPT_URL first.");
+return;
+}
+fetch(APPS_SCRIPT_URL, {
+method: "POST",
+mode: "no-cors",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(payload)
+}).catch(err => console.error("Error sending log:", err));
+}
+
+function joinSession() {
+const nameInput = document.getElementById("studentName").value.trim();
+if (!nameInput) {
+alert("Please enter a name, nickname, or code.");
+return;
+}
+currentStudent = nameInput;
+clickedSimulatedLink = false;
+document.getElementById("activeStudentLabel").textContent = currentStudent;
+document.getElementById("joinCard").classList.add("hidden");
+document.getElementById("inboxArea").classList.remove("hidden");
+
+sendToSheet({
+name: currentStudent,
+time: new Date().toLocaleTimeString(),
+e1: "Joined session",
+e2: "-",
+e3: "-",
+clicked: false
+});
+}
+
+function resetJoin() {
+currentStudent = "";
+document.getElementById("studentName").value = "";
+document.getElementById("inboxArea").classList.add("hidden");
+document.getElementById("joinCard").classList.remove("hidden");
+document.getElementById("saveStatus").textContent = "";
+}
+
+function triggerPhishingAlert(e) {
+e.preventDefault();
+clickedSimulatedLink = true;
+document.getElementById("phishingAlert").style.display = "block";
+
+sendToSheet({
+name: currentStudent || "Unknown",
+time: new Date().toLocaleTimeString(),
+e1: "-",
+e2: "Clicked simulated link",
+e3: "-",
+clicked: true
+});
+}
+
+function closeAlert() {
+document.getElementById("phishingAlert").style.display = "none";
+}
+
+function saveResponses() {
+const a1 = document.getElementById("action1").value;
+const a2 = document.getElementById("action2").value;
+const a3 = document.getElementById("action3").value;
+const r1 = document.getElementById("reason1").value.trim();
+const r2 = document.getElementById("reason2").value.trim();
+const r3 = document.getElementById("reason3").value.trim();
+
+sendToSheet({
+name: currentStudent,
+time: new Date().toLocaleTimeString(),
+e1: a1 ? `${a1}${r1 ? " (" + r1 + ")" : ""}` : "No answer",
+e2: a2 ? `${a2}${r2 ? " (" + r2 + ")" : ""}` : "No answer",
+e3: a3 ? `${a3}${r3 ? " (" + r3 + ")" : ""}` : "No answer",
+clicked: clickedSimulatedLink
+});
+
+document.getElementById("saveStatus").textContent = "Your responses have been recorded.";
+}
+</script>
+</body>
+</html>
